@@ -504,17 +504,23 @@ async function olLoad(){
   const tok=await olAccess();if(!tok){renderOl();return}
   const a=new Date(now.getFullYear(),now.getMonth(),now.getDate()),b=new Date(a);b.setDate(b.getDate()+21);
   const iso=d=>d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())+'T00:00:00';
-  const r=await fetch(GRAPH+'/me/calendarview?startDateTime='+iso(a)+'&endDateTime='+iso(b)+'&$orderby=start/dateTime&$top=40&$select=subject,start,end,isAllDay,location,webLink,isCancelled',{headers:{Authorization:'Bearer '+tok,Prefer:'outlook.timezone="Europe/Lisbon"'}});
-  if(r.status===401){LSdel('omd_tok');renderOl();return}
-  if(!r.ok)throw new Error('O Outlook respondeu com erro '+r.status+'.');
-  const j=await r.json();
-  OL={at:Date.now(),events:(j.value||[]).filter(e=>!e.isCancelled).map(e=>({t:String(e.subject||'(sem título)'),d:String(e.start.dateTime).slice(0,10),h:e.isAllDay?'':String(e.start.dateTime).slice(11,16),loc:(e.location&&e.location.displayName)||'',url:e.webLink||''}))};
+  const H={headers:{Authorization:'Bearer '+tok,Prefer:'outlook.timezone="Europe/Lisbon"'}};
+  const cr=await fetch(GRAPH+'/me/calendars?$select=id,name',H);
+  if(cr.status===401){LSdel('omd_tok');renderOl();return}
+  if(!cr.ok)throw new Error('O Outlook respondeu com erro '+cr.status+'.');
+  const cals=(await cr.json()).value||[],all=[];
+  for(const c of cals){
+    const r=await fetch(GRAPH+'/me/calendars/'+encodeURIComponent(c.id)+'/calendarView?startDateTime='+iso(a)+'&endDateTime='+iso(b)+'&$orderby=start/dateTime&$top=40&$select=subject,start,isAllDay,location,webLink,isCancelled',H);
+    if(!r.ok)continue;
+    for(const e of ((await r.json()).value||[]))if(!e.isCancelled)all.push(e);
+  }
+  OL={at:Date.now(),cals:cals.length,events:all.map(e=>({t:String(e.subject||'(sem título)'),d:String(e.start.dateTime).slice(0,10),h:e.isAllDay?'':String(e.start.dateTime).slice(11,16),loc:(e.location&&e.location.displayName)||'',url:e.webLink||''}))};
   LSset('omd_cal',OL);renderEv();renderOl();
 }
 function renderOl(msg){
   const on=!!LSget('omd_tok',null),cid=olCid();
   $('olBox').innerHTML=on
-    ?`<p class="note" style="margin:0">Ligado ao Outlook. Mostra os próximos 21 dias${OL.at?', lidos às '+pad2(new Date(OL.at).getHours())+':'+pad2(new Date(OL.at).getMinutes()):''}.</p><div class="row"><button class="ghost" id="olRef">Atualizar</button><button class="ghost" id="olOff">Desligar</button></div>`
+    ?`<p class="note" style="margin:0">Ligado ao Outlook: ${(OL.events||[]).length} ${(OL.events||[]).length===1?'evento':'eventos'} nos próximos 21 dias${OL.cals?', em '+OL.cals+(OL.cals===1?' calendário':' calendários'):''}${OL.at?', lidos às '+pad2(new Date(OL.at).getHours())+':'+pad2(new Date(OL.at).getMinutes()):''}.</p><div class="row"><button class="ghost" id="olRef">Atualizar</button><button class="ghost" id="olOff">Desligar</button></div>`
     :`<p class="note" style="margin:0">Liga o teu calendário do Outlook para veres aqui os teus eventos. Os eventos que juntas acima ficam só neste telemóvel.</p>
       ${cid?'':'<div class="row"><input id="olCid" placeholder="ID da app Microsoft" aria-label="ID da app Microsoft, o mesmo das finanças" autocomplete="off"></div>'}
       <div class="row"><button id="olOn">Ligar o Outlook</button></div>`;
