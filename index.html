@@ -73,6 +73,9 @@ section{background:var(--card);border-radius:24px;padding:18px;margin:16px 0;bor
 .empty{color:var(--soft);margin:12px 0 0;font-size:15px}
 .note{color:var(--soft);font-size:13px;margin:10px 0 0}
 
+.olbox{margin-top:14px;padding-top:12px;border-top:2px dashed var(--line)}.olbox .row{margin-top:8px}
+.tag{display:inline-block;font-size:12px;font-weight:600;color:#fff;background:var(--sky);border-radius:6px;padding:0 6px;margin-left:6px;vertical-align:1px}
+.when.ol{background:var(--violet)}
 .when{flex:none;width:58px;text-align:center;border-radius:14px;padding:6px 0;background:var(--sky);color:#fff;line-height:1.1}
 .when b{font:800 22px Sora,sans-serif;display:block}
 .when span{font-size:12px;text-transform:lowercase}
@@ -181,7 +184,7 @@ footer{color:var(--soft);font-size:13px;text-align:center;padding:8px 16px 40px}
     <div class="row"><input id="evT" placeholder="Novo evento" required></div>
     <div class="row"><input id="evD" type="date" required><input id="evH" type="time" style="max-width:120px"><button>Juntar</button></div>
   </form>
-  <p class="note">Os eventos ficam guardados neste telemóvel.</p>
+  <div id="olBox" class="olbox"></div>
 </section>
 
 <section id="lembretes">
@@ -286,10 +289,13 @@ $('quote').innerHTML='“'+esc(f[0])+'”<small>'+esc(f[1])+'</small>';
 
 /* ---------- agenda ---------- */
 function renderEv(){
-  const up=S.ev.filter(e=>e.d>=TODAY).sort((a,b)=>(a.d+(a.h||'')).localeCompare(b.d+(b.h||''))).slice(0,6);
+  const mine=S.ev.filter(e=>e.d>=TODAY).map(e=>({...e,k:e.d+(e.h||'')}));
+  const ol=(OL.events||[]).filter(e=>e.d>=TODAY).map(e=>({...e,k:e.d+(e.h||''),ol:true}));
+  const up=[...mine,...ol].sort((a,b)=>a.k.localeCompare(b.k)).slice(0,8);
   $('evList').innerHTML=up.length?up.map(e=>{const d=parse(e.d),dd=dayDiff(TODAY,e.d);
     const rel=dd===0?'Hoje':dd===1?'Amanhã':'Daqui a '+dd+' dias';
-    return `<li><div class="when"><b>${d.getDate()}</b><span>${MES[d.getMonth()].slice(0,3)}</span></div><div class="t">${esc(e.t)}<small>${rel}${e.h?' · '+esc(e.h):''}</small></div><button class="x" data-ev="${esc(e.id)}" aria-label="Apagar">×</button></li>`}).join('')
+    const title=e.ol&&/^https:\/\//.test(e.url||'')?`<a href="${esc(e.url)}" style="color:inherit">${esc(e.t)}</a>`:esc(e.t);
+    return `<li><div class="when ${e.ol?'ol':''}"><b>${d.getDate()}</b><span>${MES[d.getMonth()].slice(0,3)}</span></div><div class="t">${title}${e.ol?'<span class="tag">Outlook</span>':''}<small>${rel}${e.h?' · '+esc(e.h):e.ol?' · dia todo':''}${e.loc?' · '+esc(e.loc):''}</small></div>${e.ol?'':`<button class="x" data-ev="${esc(e.id)}" aria-label="Apagar">×</button>`}</li>`}).join('')
     :'<p class="empty">Sem eventos marcados. Junta o primeiro abaixo.</p>';
 }
 $('evD').value=TODAY;
@@ -461,6 +467,67 @@ $('go').addEventListener('click',()=>{try{ac=ac||new (window.AudioContext||windo
   if(tick){clearInterval(tick);tick=null}else{end=Date.now()+left*1000;tick=setInterval(step,500)}drawT()});
 $('rst').addEventListener('click',()=>{clearInterval(tick);tick=null;left=mode.m*60;drawT()});
 $('modes').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;clearInterval(tick);tick=null;mode=MODES.find(x=>x.k===b.dataset.m);left=mode.m*60;drawT()});
+
+/* ---------- Outlook (login Microsoft com PKCE, só leitura do calendário) ---------- */
+const AUTH='https://login.microsoftonline.com/consumers/oauth2/v2.0',GRAPH='https://graph.microsoft.com/v1.0',SCOPES='openid offline_access Calendars.Read';
+const LSget=(k,f)=>{try{const v=localStorage.getItem(k);return v==null?f:JSON.parse(v)}catch(e){return f}},LSset=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},LSdel=k=>{try{localStorage.removeItem(k)}catch(e){}};
+const redirectUri=()=>location.origin+location.pathname.replace(/index\.html$/,'');
+var OL=LSget('omd_cal',{events:[],at:0});
+const olCid=()=>LSget('omd_cid','')||'83599427-c1f0-4d89-bf37-d08b261bb4f5'; // app "Finanças" no Azure (ID público, não é segredo)
+const b64url=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+async function olLogin(prompt){
+  const verifier=b64url(crypto.getRandomValues(new Uint8Array(48))),challenge=b64url(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier))),state=b64url(crypto.getRandomValues(new Uint8Array(16)));
+  LSset('omd_pkce',{verifier,state});
+  const q=new URLSearchParams({client_id:olCid(),response_type:'code',redirect_uri:redirectUri(),response_mode:'query',scope:SCOPES,code_challenge:challenge,code_challenge_method:'S256',state});
+  if(prompt)q.set('prompt',prompt);location.assign(AUTH+'/authorize?'+q);
+}
+async function olToken(params){
+  const r=await fetch(AUTH+'/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(params)});
+  const j=await r.json();if(!r.ok)throw new Error(j.error_description||j.error||'Falha no login');
+  LSset('omd_tok',{access:j.access_token,refresh:j.refresh_token,exp:Date.now()+(j.expires_in-60)*1000});
+}
+async function olRedirect(){
+  const u=new URL(location.href),code=u.searchParams.get('code'),err=u.searchParams.get('error');
+  if(!code&&!err)return;history.replaceState(null,'',redirectUri()+'#agenda');
+  if(err)throw new Error(u.searchParams.get('error_description')||err);
+  const pk=LSget('omd_pkce',{});if(!pk.state||pk.state!==u.searchParams.get('state'))throw new Error('Resposta de login inválida. Tenta outra vez.');
+  await olToken({client_id:olCid(),grant_type:'authorization_code',code,redirect_uri:redirectUri(),code_verifier:pk.verifier,scope:SCOPES});LSdel('omd_pkce');
+}
+async function olAccess(){
+  const t=LSget('omd_tok',null);if(!t)return null;
+  if(t.access&&Date.now()<t.exp)return t.access;
+  if(t.refresh){try{await olToken({client_id:olCid(),grant_type:'refresh_token',refresh_token:t.refresh,scope:SCOPES});return LSget('omd_tok').access}catch(e){if(!navigator.onLine)throw e}}
+  LSdel('omd_tok');return null;
+}
+const pad2=n=>String(n).padStart(2,'0');
+async function olLoad(){
+  const tok=await olAccess();if(!tok){renderOl();return}
+  const a=new Date(now.getFullYear(),now.getMonth(),now.getDate()),b=new Date(a);b.setDate(b.getDate()+21);
+  const iso=d=>d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())+'T00:00:00';
+  const r=await fetch(GRAPH+'/me/calendarview?startDateTime='+iso(a)+'&endDateTime='+iso(b)+'&$orderby=start/dateTime&$top=40&$select=subject,start,end,isAllDay,location,webLink,isCancelled',{headers:{Authorization:'Bearer '+tok,Prefer:'outlook.timezone="Europe/Lisbon"'}});
+  if(r.status===401){LSdel('omd_tok');renderOl();return}
+  if(!r.ok)throw new Error('O Outlook respondeu com erro '+r.status+'.');
+  const j=await r.json();
+  OL={at:Date.now(),events:(j.value||[]).filter(e=>!e.isCancelled).map(e=>({t:String(e.subject||'(sem título)'),d:String(e.start.dateTime).slice(0,10),h:e.isAllDay?'':String(e.start.dateTime).slice(11,16),loc:(e.location&&e.location.displayName)||'',url:e.webLink||''}))};
+  LSset('omd_cal',OL);renderEv();renderOl();
+}
+function renderOl(msg){
+  const on=!!LSget('omd_tok',null),cid=olCid();
+  $('olBox').innerHTML=on
+    ?`<p class="note" style="margin:0">Ligado ao Outlook. Mostra os próximos 21 dias${OL.at?', lidos às '+pad2(new Date(OL.at).getHours())+':'+pad2(new Date(OL.at).getMinutes()):''}.</p><div class="row"><button class="ghost" id="olRef">Atualizar</button><button class="ghost" id="olOff">Desligar</button></div>`
+    :`<p class="note" style="margin:0">Liga o teu calendário do Outlook para veres aqui os teus eventos. Os eventos que juntas acima ficam só neste telemóvel.</p>
+      ${cid?'':'<div class="row"><input id="olCid" placeholder="ID da app Microsoft" aria-label="ID da app Microsoft, o mesmo das finanças" autocomplete="off"></div>'}
+      <div class="row"><button id="olOn">Ligar o Outlook</button></div>`;
+  if(msg)$('olBox').insertAdjacentHTML('beforeend','<p class="note">'+esc(msg)+'</p>');
+}
+$('olBox').addEventListener('click',async e=>{
+  const id=e.target.id;
+  if(id==='olOn'){const inp=$('olCid');if(inp){const v=inp.value.trim();if(!/^[0-9a-f-]{36}$/i.test(v)){renderOl('Isso não parece um ID de app. Copia o "Application (client) ID" do portal Azure.');return}LSset('omd_cid',v)}olLogin('select_account')}
+  if(id==='olRef'){try{await olLoad()}catch(err){renderOl(err.message)}}
+  if(id==='olOff'){LSdel('omd_tok');OL={events:[],at:0};LSdel('omd_cal');renderEv();renderOl()}
+});
+(async()=>{try{await olRedirect()}catch(err){renderOl(err.message);return}renderOl();try{await olLoad()}catch(err){renderOl(err.message)}})();
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&LSget('omd_tok',null)&&Date.now()-OL.at>15*60000)olLoad().catch(()=>{})});
 
 /* ---------- tudo ---------- */
 function all(){renderEv();renderRem();renderHab();renderQuiz();cdView();drawT()}

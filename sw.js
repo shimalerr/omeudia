@@ -1,5 +1,5 @@
 // Guarda a app para abrir depressa e sem rede. Ao mudar a app, sobe a versão do CACHE.
-const CACHE = 'omeudia-v1';
+const CACHE = 'omeudia-v2';
 const SHELL = ['./', './index.html', './perguntas.js?v=1', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/favicon-32.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))); self.clients.claim(); });
