@@ -162,10 +162,10 @@ h1{font-size:clamp(40px,11.5vw,56px);font-weight:800;margin:14px 0 0;text-shadow
 .list{list-style:none;margin:10px 0 0;padding:0}
 .list li{display:flex;align-items:center;gap:12px;padding:6px 0;border-top:1px solid var(--line);background:var(--card)}
 .list li:first-child{border-top:0}
-.tick{width:30px;height:30px;border-radius:50%;border:2.5px solid var(--coral);flex:none;display:grid;place-items:center;position:relative;transition:background .25s}
+.tick{width:30px;height:30px;border-radius:50%;border:2.5px solid var(--c,var(--coral));flex:none;display:grid;place-items:center;position:relative;transition:background .25s}
 .tick::before{content:"";position:absolute;inset:-8px}
 .tick svg{width:18px;height:18px;stroke:#fff;stroke-width:3.2;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:18;stroke-dashoffset:18}
-.done .tick{background:var(--coral)}
+.done .tick{background:var(--c,var(--coral))}
 .done .tick svg{stroke-dashoffset:0}
 .pop .tick{animation:press .45s var(--spring)}
 .pop .tick svg{animation:draw .3s .08s both}
@@ -263,13 +263,65 @@ h1{font-size:clamp(40px,11.5vw,56px);font-weight:800;margin:14px 0 0;text-shadow
 .score small{font-size:30px;opacity:.6}
 .msg{font-weight:700;margin:6px 0 0;font-size:17px}
 
+/* ---------- resumo ---------- */
+#resumo .hd .iconbtn{margin-left:auto}
+.sum{font:600 19px/1.4 Sora,system-ui,sans-serif;margin:14px 0 0;letter-spacing:-.01em;text-wrap:pretty}
+.sum b{font-weight:800;background:linear-gradient(transparent 60%,color-mix(in srgb,var(--sun) 62%,transparent) 0);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chips:empty{display:none}
+.chip{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;padding:6px 12px 6px 8px;border-radius:99px;background:color-mix(in srgb,var(--sky) 15%,var(--card))}
+.chip svg{width:20px;height:20px}
+.sh{display:flex;align-items:center;gap:8px;font:700 16px/1.2 Sora,system-ui,sans-serif;margin:24px 0 4px}
+.sh em{font:700 12px Inter,sans-serif;font-style:normal;background:var(--tint);color:var(--soft);border-radius:99px;padding:2px 8px}
+.sh .pill{margin-left:auto;min-height:34px;font-size:13px;padding:0 12px}
+.todo li{min-height:58px}
+.todo .it{flex:1;display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;text-align:left;min-height:48px}
+.todo .tl{flex:none;width:52px;min-height:36px;border-radius:12px;display:grid;place-items:center;font:700 14px Sora,sans-serif;font-variant-numeric:tabular-nums;background:color-mix(in srgb,var(--c) 20%,var(--card))}
+.todo .tick{margin:0 11px}
+.todo .tick b{font:800 11px Sora,sans-serif;color:var(--c)}
+.todo .done .tick b,.todo .tick.cnt svg{display:none}
+.todo .done .tick.cnt svg{display:block}
+.todo .t small.late{color:#d5372c;font-weight:600}
+.todo a.t{text-decoration:none;color:inherit}
+.note .link{min-height:32px;padding:0;color:var(--acc)}
+.qm{flex:none;width:30px;height:30px;margin:0 11px;border-radius:50%;background:var(--sun);color:#1c1530;display:grid;place-items:center;font:800 15px Sora,sans-serif}
+.done .qm{font-size:0}
+.done .qm::after{content:"";width:12px;height:7px;border:solid #1c1530;border-width:0 0 3px 3px;transform:translateY(-2px) rotate(-45deg)}
+.todo .badge{margin-left:auto}
+.ml{display:flex;gap:12px;padding:11px 0;text-decoration:none;color:inherit;border-top:1px solid var(--line)}
+.ml:first-child{border-top:0}
+.av{flex:none;width:40px;height:40px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font:700 16px Sora,sans-serif}
+.mb{flex:1;display:flex;flex-direction:column;gap:1px}
+.mt{display:flex;align-items:baseline;gap:8px}
+.mt b{flex:1;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mt time{flex:none;font-size:12.5px;color:var(--soft);font-variant-numeric:tabular-nums}
+.sj{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sn{font-size:13px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ml.u .mt b,.ml.u .sj{font-weight:700}
+.ml.u .mt b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--sky);margin-right:6px;vertical-align:1px}
+.sj svg{width:14px;height:14px;fill:#f2a600;vertical-align:-2px;margin-right:4px}
+.gmc{display:flex;align-items:center;gap:14px;padding:14px;border-radius:20px;background:var(--tint);margin-top:6px}
+.gmc>svg{width:48px;height:48px}
+.gmc p{margin:0 0 10px;font-size:14.5px;color:var(--soft)}
+.gmc .btn{min-height:44px;font-size:14.5px}
+.tw{display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border-radius:18px;background:var(--tint);color:#a3adc2;margin-top:6px}
+.tw svg{width:36px;height:36px}
+.tw b{font:700 17px Sora,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.tw span{font-size:14px;color:var(--soft);font-weight:500}
+.tme{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;color:inherit;border-top:1px solid var(--line);font-size:15px}
+.tme:first-of-type{border-top:0}
+.tme b{flex:none;width:68px;white-space:nowrap;font:700 14px Sora,sans-serif;font-variant-numeric:tabular-nums}
+.tme i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--c)}
+.tme span{flex:1;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (prefers-color-scheme:dark){.tw{color:#837ba3}.sum b{background:linear-gradient(transparent 64%,color-mix(in srgb,var(--sun) 40%,transparent) 0)}}
+
 /* ---------- barra de baixo ---------- */
-.tabs{position:fixed;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;width:calc(100% - 24px);max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);padding:6px;border-radius:26px;background:color-mix(in srgb,var(--card) 80%,transparent);-webkit-backdrop-filter:saturate(1.8) blur(20px);backdrop-filter:saturate(1.8) blur(20px);box-shadow:0 14px 34px -12px rgba(30,10,80,.42),inset 0 0 0 1px color-mix(in srgb,var(--line) 80%,transparent)}
+.tabs{position:fixed;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;width:calc(100% - 24px);max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);padding:6px;border-radius:26px;background:color-mix(in srgb,var(--card) 80%,transparent);-webkit-backdrop-filter:saturate(1.8) blur(20px);backdrop-filter:saturate(1.8) blur(20px);box-shadow:0 14px 34px -12px rgba(30,10,80,.42),inset 0 0 0 1px color-mix(in srgb,var(--line) 80%,transparent)}
 .tabs a{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0 5px;text-decoration:none;font-size:10.5px;font-weight:600;color:var(--soft);transition:color .3s}
 .tabs a svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .4s var(--spring)}
 .tabs a.on{color:var(--acc)}
 .tabs a.on svg{transform:translateY(-2px) scale(1.1)}
-.tabs .ind{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/4);border-radius:20px;background:color-mix(in srgb,var(--violet) 15%,transparent);transition:transform .45s var(--spring)}
+.tabs .ind{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/5);border-radius:20px;background:color-mix(in srgb,var(--violet) 15%,transparent);transition:transform .45s var(--spring)}
 
 /* ---------- aviso, folha, efeitos ---------- */
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,24px) scale(.96);opacity:0;pointer-events:none;z-index:60;display:flex;align-items:center;gap:14px;background:#1c1530;color:#fff;padding:8px 8px 8px 16px;border-radius:18px;font-size:14.5px;font-weight:600;box-shadow:0 16px 34px -12px rgba(0,0,0,.55);transition:transform .4s var(--spring),opacity .25s;max-width:calc(100% - 32px)}
@@ -324,6 +376,19 @@ footer .row{justify-content:center;flex-wrap:wrap}
 
 <main class="wrap">
 
+<section id="resumo" class="card rv">
+  <div class="hd"><i class="ic" style="--c:var(--coral)"><svg viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10"/><path d="m3.5 6 1.3 1.3L7 5M3.5 12l1.3 1.3L7 11M3.5 18l1.3 1.3L7 17"/></svg></i><h2>Resumo</h2><button class="iconbtn" id="rsRef" aria-label="Atualizar o resumo"></button></div>
+  <p class="sum" id="rsSum"></p>
+  <div class="chips" id="rsChips"></div>
+  <h3 class="sh">Para fazer hoje <em id="rsN"></em></h3>
+  <ul class="list todo" id="rsTodo"></ul>
+  <p class="note" id="rsNote" hidden></p>
+  <h3 class="sh">Emails importantes <a class="pill" href="https://mail.google.com/mail/u/0/#inbox" target="_blank" rel="noopener">Abrir Gmail</a></h3>
+  <div id="rsMail"></div>
+  <h3 class="sh">Amanhã</h3>
+  <div id="rsTmr"></div>
+</section>
+
 <div class="strip-h"><h2>Faltam</h2><button class="pill" id="cdEdit">Editar</button></div>
 <div class="cds" id="cds"></div>
 
@@ -357,6 +422,7 @@ footer .row{justify-content:center;flex-wrap:wrap}
 <nav class="tabs" id="tabs" aria-label="Secções">
   <span class="ind" id="ind"></span>
   <a href="#hoje" data-t="hoje"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>Hoje</a>
+  <a href="#resumo" data-t="resumo"><svg viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10"/><path d="m3.5 6 1.3 1.3L7 5M3.5 12l1.3 1.3L7 11M3.5 18l1.3 1.3L7 17"/></svg>Resumo</a>
   <a href="#agenda" data-t="agenda"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agenda</a>
   <a href="#habitos" data-t="habitos"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 3 3 5-6"/></svg>Hábitos</a>
   <a href="#quiz" data-t="quiz"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5h.01"/></svg>Quiz</a>
@@ -388,6 +454,9 @@ const ringSet=(el,f)=>{if(el)el.style.strokeDashoffset=(C15*(1-Math.max(0,Math.m
 const P=d=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>';
 const ICON={
   tick:P('<path d="M6 12.5l4 4 8-9"/>'),
+  star:'<svg viewBox="0 0 24 24" aria-label="Com estrela"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>',
+  umb:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 0 1 18 0z" fill="#2f8cff"/><path d="M12 12v6.5a2 2 0 0 1-4 0" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
+  mail:'<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="10" width="40" height="30" rx="8" fill="#ff5a4e"/><path d="m9 16 15 11 15-11" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   x:P('<path d="M6 6l12 12M18 6 6 18"/>'),
   plus:P('<path d="M12 5v14M5 12h14"/>'),
   refresh:P('<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>'),
@@ -492,7 +561,7 @@ function renderEv(){
   const on=LSget('omd_gon',false),box=$('evList');
   $('evNew').hidden=!on;
   if(!on){evSig='';box.classList.remove('stagger');
-    box.innerHTML='<div class="connect">'+ICON.cal+'<p>Liga o teu Google Calendar e os teus eventos aparecem aqui, organizados por dia.</p><button class="btn" id="olOn">Ligar o Google Calendar</button>'+(gMsg?'<p class="err">'+esc(gMsg)+'</p>':'')+'</div>';
+    box.innerHTML='<div class="connect">'+ICON.cal+'<p>Liga a tua conta Google: os eventos aparecem aqui, organizados por dia, e o Resumo mostra também as tarefas e os emails importantes.</p><button class="btn" id="olOn">Ligar o Google</button>'+(gMsg?'<p class="err">'+esc(gMsg)+'</p>':'')+'</div>';
     renderOl();renderNext([]);return}
   const L=evList(),t=Date.now();
   const sig=OL.at+'|'+evMore;box.classList.toggle('stagger',sig!==evSig);evSig=sig;
@@ -538,16 +607,19 @@ $('evList').addEventListener('click',e=>{
 $('evNew').addEventListener('click',()=>{wantReload=true});
 $('olBox').addEventListener('click',async e=>{
   if(e.target.closest('#olRef')){if(!gToken()){gLogin(true);return}try{await gLoad()}catch(err){gMsg=err.message;renderOl()}}
-  if(e.target.closest('#olOff')){['omd_gtok','omd_gon','omd_gcal'].forEach(LSdel);OL={events:[],at:0};gMsg='';renderEv();toast('Google Calendar desligado')}
+  if(e.target.closest('#olOff')){['omd_gtok','omd_gon','omd_gcal','omd_gsc','omd_res'].forEach(LSdel);OL={events:[],at:0};RS={at:0};gMsg='';renderEv();toast('Google desligado')}
 });
 
 /* Google: OAuth no browser, só leitura */
 const GCID='785658312912-fg2dqsg088vnik9p92a5a96ag683v5um.apps.googleusercontent.com'; // ID do cliente OAuth (público, não é segredo)
-const GSCOPE='https://www.googleapis.com/auth/calendar.readonly',GAPI='https://www.googleapis.com/calendar/v3';
+const SC_CAL='https://www.googleapis.com/auth/calendar.readonly',SC_MAIL='https://www.googleapis.com/auth/gmail.readonly',SC_TASK='https://www.googleapis.com/auth/tasks';
+const GSCOPE=[SC_CAL,SC_MAIL,SC_TASK].join(' '),GAPI='https://www.googleapis.com/calendar/v3';
+/* o que o Google já autorizou; a renovação silenciosa pede só isso, para não falhar */
+const hasSc=x=>String(LSget('omd_gsc','')||SC_CAL).split(' ').includes(x);
 const redirectUri=()=>location.origin+location.pathname.replace(/index\.html$/,'');
-function gLogin(silent){
-  const state=Math.random().toString(36).slice(2);LSset('omd_gstate',state);LSset('omd_gtry',Date.now());
-  const q=new URLSearchParams({client_id:GCID,redirect_uri:redirectUri(),response_type:'token',scope:GSCOPE,include_granted_scopes:'true',state,prompt:silent?'none':'consent select_account'});
+function gLogin(silent,back){
+  const state=Math.random().toString(36).slice(2);LSset('omd_gstate',state);LSset('omd_gtry',Date.now());if(back)LSset('omd_gback',back);
+  const q=new URLSearchParams({client_id:GCID,redirect_uri:redirectUri(),response_type:'token',scope:silent?(LSget('omd_gsc','')||SC_CAL):GSCOPE,include_granted_scopes:'true',state,prompt:silent?'none':'consent select_account'});
   location.assign('https://accounts.google.com/o/oauth2/v2/auth?'+q);
 }
 function gRedirect(){
@@ -558,6 +630,7 @@ function gRedirect(){
   const err=h.get('error');
   if(err){if(err==='interaction_required'||err==='login_required'||err==='consent_required')return false;throw new Error('O Google não deu acesso ('+err+').')}
   LSset('omd_gtok',{access:h.get('access_token'),exp:Date.now()+(+h.get('expires_in')-60)*1000});LSset('omd_gon',true);
+  if(h.get('scope'))LSset('omd_gsc',h.get('scope'));
   return true;
 }
 const gToken=()=>{const t=LSget('omd_gtok',null);return t&&Date.now()<t.exp?t.access:null};
@@ -569,6 +642,7 @@ async function gLoad(){
     renderEv();return;
   }
   gBusy=true;gMsg='';renderEv();
+  if(Date.now()-(RS.at||0)>60000)rLoad(tok);
   try{
     const H={headers:{Authorization:'Bearer '+tok}};
     const cr=await fetch(GAPI+'/users/me/calendarList?minAccessRole=reader',H);
@@ -600,7 +674,7 @@ async function gLoad(){
     LSset('omd_gcal',OL);
   }finally{gBusy=false;renderEv();renderHab();if(sheetMode==='hab'&&!(document.activeElement&&document.activeElement.matches('input')))renderEdit()}
 }
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&LSget('omd_gon',false)&&(wantReload||Date.now()-(OL.at||0)>15*60000)){wantReload=false;gLoad().catch(err=>{gMsg=err.message;renderOl()})}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&LSget('omd_gon',false)&&(wantReload||Date.now()-(OL.at||0)>15*60000||Date.now()-(RS.at||0)>5*60000)){wantReload=false;gLoad().catch(err=>{gMsg=err.message;renderOl()})}});
 
 /* ---------- hábitos ---------- */
 const HCOL=['#2f8cff','#ff4f9a','#ff5a4e','#6e4cff','#13b5a6','#e07a00','#2a9d4b','#1c1530'];
@@ -653,14 +727,15 @@ function renderHab(fxId){
 }
 function allDone(){const D=habs().filter(x=>dueOn(x,TODAY));return D.length&&D.every(x=>doneOn(x,TODAY))}
 function celebrate(el,before){if(!before&&allDone()){const[x,y]=centerOf(el);confetti(x,y,70,1.1);toast('Todos os hábitos de hoje feitos!')}}
-$('habs').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(!b)return;const h=habs().find(x=>x.id===b.dataset.h);if(!h)return;
+function habTap(id,b,fx){const h=habs().find(x=>x.id===id);if(!h)return;
   if(!dueOn(h,TODAY)){anim(b,[{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(5px)'},{transform:'translateX(0)'}],{duration:350});toast('Hoje não há '+h.n+' no calendário');return}
-  const before=allDone();
-  if(h.t==='count')setCnt(h.id,TODAY,Math.min(h.g||1,cntOf(h.id,TODAY)+1));
+  const before=allDone();rsPop={k:'h:'+id,t:Date.now()};
+  if(h.t==='count'){const c=cntOf(h.id,TODAY),g=h.g||1;setCnt(h.id,TODAY,fx.closest('#resumo')&&c>=g?c-1:Math.min(g,c+1))}
   else{const a=S.hab[h.id]||(S.hab[h.id]=[]);const i=a.indexOf(TODAY);i<0?a.push(TODAY):a.splice(i,1);S.hab[h.id]=a.filter(d=>dayDiff(d,TODAY)<400)}
   save();renderHab(h.id);
-  if(doneOn(h,TODAY)&&(h.t!=='count'||cntOf(h.id,TODAY)===(h.g||1))){const[x,y]=centerOf(b.querySelector('.chk'));confetti(x,y,14,.5)}
-  celebrate(b,before)});
+  if(doneOn(h,TODAY)&&(h.t!=='count'||cntOf(h.id,TODAY)===(h.g||1))){const[x,y]=centerOf(fx);confetti(x,y,14,.5)}
+  celebrate(fx,before)}
+$('habs').addEventListener('click',e=>{const b=e.target.closest('[data-h]');if(b)habTap(b.dataset.h,b,b.querySelector('.chk'))});
 $('counters').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;const id=b.dataset.w,n=+b.dataset.n,before=allDone();
   setCnt(id,TODAY,cntOf(id,TODAY)===n?n-1:n);save();renderHab();celebrate(b,before)});
 
@@ -794,6 +869,127 @@ $('shB').addEventListener('click',e=>{const b=e.target.closest('[data-cx]');if(!
 $('cds').addEventListener('click',e=>{if(e.target.closest('.cd'))openSheet('cd')});
 $('cdEdit').addEventListener('click',()=>openSheet('cd'));
 
+/* ---------- resumo: o que há para fazer hoje, emails importantes (Gmail) e amanhã ---------- */
+var RS=LSget('omd_res',{at:0});
+let rBusy=false,rsMore=false,rsPop=null,rsReady=false,WXD=null;
+const GM='https://gmail.googleapis.com/gmail/v1/users/me',GT='https://tasks.googleapis.com/tasks/v1';
+/* emails que o Gmail marca como importantes (ou com estrela) dos últimos 3 dias, sem promoções nem redes sociais */
+const MAILQ='in:inbox newer_than:3d (is:important OR is:starred) -category:promotions -category:social';
+const pl=(n,a,b)=>n+' '+(n===1?a:b);
+const joinE=L=>L.length<2?L.join(''):L.slice(0,-1).join(', ')+' e '+L[L.length-1];
+const dec=x=>{try{return new DOMParser().parseFromString(x,'text/html').documentElement.textContent||''}catch(e){return x}};
+const fromAddr=x=>((x.match(/<([^>]+)>/)||[0,x])[1]||'').trim();
+const fromName=x=>x.replace(/<[^>]*>/,'').replace(/^\s*"|"\s*$/g,'').trim()||fromAddr(x);
+async function gj(url,tok,opt){
+  opt=opt||{};const r=await fetch(url,Object.assign({},opt,{headers:Object.assign({Authorization:'Bearer '+tok},opt.headers||{})}));
+  if(r.ok)return r.status===204?null:r.json();
+  let why='';try{const e=(await r.json()).error||{};why=((e.errors&&e.errors[0]&&e.errors[0].reason)||'')+' '+(e.status||'')+' '+(e.message||'')}catch(x){}
+  const err=new Error(why);err.code=r.status===401?'auth':/accessNotConfigured|SERVICE_DISABLED|has not been used|is disabled/i.test(why)?'api':/insufficient|scope/i.test(why)?'scope':'http';throw err;
+}
+async function loadMail(tok){
+  const L=await gj(GM+'/messages?maxResults=12&q='+encodeURIComponent(MAILQ),tok);
+  const M=await Promise.all((L.messages||[]).map(m=>gj(GM+'/messages/'+encodeURIComponent(m.id)+'?format=metadata&metadataHeaders=From&metadataHeaders=Subject&fields=id%2CthreadId%2ClabelIds%2Csnippet%2CinternalDate%2Cpayload%2Fheaders',tok).catch(()=>null)));
+  return M.filter(Boolean).map(m=>{const hd=n=>(((m.payload&&m.payload.headers)||[]).find(x=>String(x.name).toLowerCase()===n)||{}).value||'',fr=String(hd('from')),lb=m.labelIds||[];
+    return{id:String(m.id),th:String(m.threadId||m.id),f:fromName(fr),s:dec(String(hd('subject'))),sn:dec(String(m.snippet||'')),at:+m.internalDate||0,u:lb.includes('UNREAD'),st:lb.includes('STARRED')}})
+    .sort((a,b)=>(b.u-a.u)||(b.at-a.at));
+}
+/* tarefas do Google (as que se criam no Calendar) com prazo até hoje e ainda por fazer */
+async function loadTasks(tok){
+  const lists=(await gj(GT+'/users/@me/lists?maxResults=20',tok)).items||[];
+  const per=await Promise.all(lists.map(l=>gj(GT+'/lists/'+encodeURIComponent(l.id)+'/tasks?showCompleted=false&maxResults=50&dueMax='+encodeURIComponent(TODAY+'T23:59:59.000Z'),tok)
+    .then(j=>(j.items||[]).map(x=>({id:String(x.id),l:String(l.id),t:String(x.title||'').trim(),due:String(x.due||'').slice(0,10),url:String(x.webViewLink||'')}))).catch(()=>[])));
+  return per.flat().filter(x=>x.t&&x.due&&x.due<=TODAY).sort((a,b)=>a.due.localeCompare(b.due));
+}
+async function rLoad(tok){
+  if(rBusy)return;rBusy=true;renderRes();
+  const R={at:Date.now(),mail:null,tasks:null,me:'',te:''};
+  await Promise.all([
+    hasSc(SC_MAIL)?loadMail(tok).then(x=>{R.mail=x},e=>{R.me=e.code;if(e.code==='http')R.mail=RS.mail||null}):(R.me='scope'),
+    hasSc(SC_TASK)?loadTasks(tok).then(x=>{R.tasks=x},e=>{R.te=e.code;if(e.code==='http')R.tasks=RS.tasks||null}):(R.te='scope')]);
+  if(R.me==='auth'||R.te==='auth')LSdel('omd_gtok');
+  RS=R;LSset('omd_res',RS);rBusy=false;renderRes();
+}
+async function taskTap(id,el){
+  const x=(RS.tasks||[]).find(t=>t.id===id),tok=gToken();if(!x)return;
+  if(!tok){toast('A ligação ao Google expirou. Toca em atualizar.');return}
+  const done=!x.done;x.done=done;rsPop={k:'t:'+id,t:Date.now()};LSset('omd_res',RS);renderRes();
+  if(done){const[cx,cy]=centerOf(el);confetti(cx,cy,14,.5)}
+  try{await gj(GT+'/lists/'+encodeURIComponent(x.l)+'/tasks/'+encodeURIComponent(id),tok,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(done?{status:'completed'}:{status:'needsAction',completed:null})});
+    if(done)toast('Tarefa concluída',()=>{const b=document.querySelector('[data-rt="'+CSS.escape(id)+'"]');taskTap(id,b||el)})}
+  catch(err){x.done=!done;LSset('omd_res',RS);renderRes();toast(err.code==='scope'?'Sem autorização para mudar tarefas.':'Não consegui mudar a tarefa no Google.')}
+}
+function rsItems(){
+  const t=Date.now(),I=[];
+  if(LSget('omd_gon',false))evList().filter(e=>e.day===TODAY&&!(e.h&&e.en&&e.en<=t)).forEach(e=>I.push({k:'e',o:'0'+(e.h&&e.d===TODAY?e.h:'00:00'),e}));
+  (RS.tasks||[]).forEach(x=>I.push({k:'t',o:'1'+x.due,x,done:!!x.done}));
+  habs().filter(h=>dueOn(h,TODAY)).forEach((h,i)=>I.push({k:'h',o:'2'+pad(i),h,done:doneOn(h,TODAY)}));
+  I.push({k:'q',o:'3',done:roundDone(qKey(TODAY,SL))});
+  return I.sort((a,b)=>(!!a.done-!!b.done)||a.o.localeCompare(b.o));
+}
+function rowHTML(it,first){
+  const t=Date.now(),pk=it.k+':'+(it.k==='t'?it.x.id:it.k==='h'?it.h.id:''),pop=rsPop&&rsPop.k===pk&&t-rsPop.t<600?' pop':'';
+  if(it.k==='e'){const e=it.e,live=e.s&&e.en&&e.s<=t&&t<e.en,link=/^https:\/\//.test(e.url||'');
+    const sm=live?'A decorrer'+(e.eh?' até '+e.eh:''):e.h&&e.d===TODAY&&e.s>t?'Daqui a '+inMin(Math.max(1,Math.round((e.s-t)/60000))):'Dia todo';
+    const loc=e.loc?' · '+(e.loc.length>38?e.loc.slice(0,37)+'…':e.loc):'';
+    return '<li style="--c:'+esc(e.c||'#6e4cff')+'">'+(link?'<a class="it" href="'+esc(e.url)+'" target="_blank" rel="noopener">':'<div class="it">')+'<span class="tl">'+(e.h&&e.d===TODAY?esc(e.h):'Dia')+'</span><span class="t"><span>'+esc(e.t)+'</span><small>'+esc(sm+loc)+'</small></span>'+(live?'<span class="badge live">Agora</span>':'')+(link?'</a>':'</div>')+'</li>'}
+  if(it.k==='t'){const x=it.x,n=dayDiff(x.due,TODAY),link=/^https:\/\//.test(x.url);
+    return '<li class="'+(it.done?'done':'')+pop+'" style="--c:var(--coral)"><button class="tick" data-rt="'+esc(x.id)+'" aria-label="'+esc((it.done?'Reabrir: ':'Concluir: ')+x.t)+'">'+ICON.tick+'</button>'+(link?'<a class="t" href="'+esc(x.url)+'" target="_blank" rel="noopener">':'<span class="t">')+'<span>'+esc(x.t)+'</span><small'+(n>0&&!it.done?' class="late"':'')+'>Tarefa · '+(it.done?'feita':n>0?'atrasada '+pl(n,'dia','dias'):'para hoje')+'</small>'+(link?'</a>':'</span>')+'</li>'}
+  if(it.k==='h'){const h=it.h,s=streak(h),c=h.t==='count'?cntOf(h.id,TODAY):0,g=h.g||1;
+    const sm=h.t==='count'?c+' de '+g+' hoje':it.done?'feito'+(s>1?' · '+pl(s,h.cal?'vez seguida':'dia seguido',h.cal?'vezes seguidas':'dias seguidos'):''):s?pl(s,h.cal?'vez seguida':'dia seguido',h.cal?'vezes seguidas':'dias seguidos')+', não a percas':'por fazer';
+    return '<li class="'+(it.done?'done':'')+pop+'" style="--c:'+esc(h.c)+'"><button class="tick'+(h.t==='count'?' cnt':'')+'" data-rh="'+esc(h.id)+'" aria-label="'+esc(h.n+(h.t==='count'?': mais um, '+c+' de '+g:it.done?': feito':': marcar feito'))+'">'+(h.t==='count'?'<b>+1</b>':'')+ICON.tick+'</button><span class="t"><span>'+esc(h.n)+'</span><small>Hábito · '+esc(sm)+'</small></span></li>'}
+  return '<li class="'+(it.done?'done':'')+'"><button class="it" data-go="quiz"><span class="qm">?</span><span class="t"><span>Ronda da '+SLOTS[SL].n+' do quiz</span><small>Quiz · '+(it.done?'feita':'5 perguntas')+'</small></span></button></li>';
+}
+const mailWhen=ms=>{const d=new Date(ms),k=ymd(d),n=dayDiff(k,TODAY);return n===0?pad(d.getHours())+':'+pad(d.getMinutes()):n===1?'ontem':DIA3[d.getDay()]};
+const AVC=['#2f8cff','#ff4f9a','#ff5a4e','#6e4cff','#0e8f83','#e07a00','#2a9d4b','#8e24aa'];
+function mailHTML(){
+  if(!LSget('omd_gon',false))return '<div class="gmc">'+ICON.mail+'<div><p>Liga a tua conta Google para veres aqui os emails importantes.</p><button class="btn" data-a="glog">Ligar o Google</button></div></div>';
+  if(!hasSc(SC_MAIL)||RS.me==='scope')return '<div class="gmc">'+ICON.mail+'<div><p>Mostra aqui os emails que o Gmail marca como importantes. Só leitura.</p><button class="btn" data-a="glog">Dar acesso ao Gmail</button></div></div>';
+  if(RS.me==='api')return '<p class="err">A API do Gmail ainda não está ativa no projeto Google. Depois de a ativares, toca em atualizar.</p>';
+  const M=RS.mail;
+  if(!M)return rBusy?'<div class="skel"></div><div class="skel"></div>':'<p class="note">Ainda não li o Gmail. Toca em atualizar.</p>';
+  if(!M.length)return '<p class="empty">'+ICON.smile+'<span>Nenhum email importante nos últimos 3 dias.</span></p>';
+  const show=rsMore?M:M.slice(0,5);
+  let h='<div>'+show.map(m=>{let k=0;for(const ch of m.f)k=(k*31+ch.charCodeAt(0))%997;
+    return '<a class="ml'+(m.u?' u':'')+'" href="https://mail.google.com/mail/u/0/#inbox/'+(/^[0-9a-f]+$/i.test(m.th)?m.th:'')+'" target="_blank" rel="noopener"><span class="av" style="--c:'+AVC[k%AVC.length]+'">'+esc((m.f.match(/[\p{L}\p{N}]/u)||['@'])[0].toUpperCase())+'</span><span class="mb"><span class="mt"><b>'+esc(m.f||'(sem remetente)')+'</b><time>'+mailWhen(m.at)+'</time></span><span class="sj">'+(m.st?ICON.star:'')+esc(m.s||'(sem assunto)')+'</span><span class="sn">'+esc(m.sn)+'</span></span></a>'}).join('')+'</div>';
+  if(M.length>5)h+='<button class="more" id="rsMore">'+(rsMore?'Mostrar menos':'Ver mais '+(M.length-5))+'</button>';
+  if(RS.me==='http')h+='<p class="note">Não consegui atualizar o Gmail agora.</p>';
+  return h;
+}
+function tmrHTML(){
+  const d=new Date(now);d.setDate(d.getDate()+1);const T=ymd(d);let h='';
+  if(WXD&&WXD.mx1!=null)h+='<div class="tw">'+wxIcon(WXD.c1,true)+'<b>'+WXD.mn1+'°/'+WXD.mx1+'°</b><span>'+esc(WX[WXD.c1]||'')+(WXD.p1>=30?' · '+WXD.p1+'% de chuva':'')+'</span></div>';
+  if(!LSget('omd_gon',false))return h||'<p class="note">Liga o Google para veres o que tens amanhã.</p>';
+  const E=evList().filter(e=>e.day===T);
+  if(!E.length)return h+'<p class="note">Nada marcado para amanhã.</p>';
+  h+=E.slice(0,4).map(e=>{const link=/^https:\/\//.test(e.url||'');return (link?'<a href="'+esc(e.url)+'" target="_blank" rel="noopener"':'<div')+' class="tme" style="--c:'+esc(e.c||'#6e4cff')+'"><b>'+(e.h&&e.d===T?esc(e.h):'Dia todo')+'</b><i></i><span>'+esc(e.t)+'</span>'+(link?'</a>':'</div>')}).join('');
+  if(E.length>4)h+='<p class="note">e mais '+pl(E.length-4,'evento','eventos')+' na Agenda.</p>';
+  return h;
+}
+const setH=(el,h)=>{if(el._h!==h){el._h=h;el.innerHTML=h}};
+function renderRes(){
+  const I=rsItems(),P=I.filter(i=>!i.done),n=k=>P.filter(i=>i.k===k).length,ne=n('e'),nt=n('t'),nh=n('h'),nq=n('q');
+  const parts=[ne&&pl(ne,'evento','eventos'),nt&&pl(nt,'tarefa','tarefas'),nh&&pl(nh,'hábito','hábitos'),nq&&'a ronda do quiz'].filter(Boolean).map(x=>'<b>'+x.replace(' ','\u00a0')+'</b>');
+  let sum=parts.length?'Ainda tens '+joinE(parts)+' para hoje.':'Está tudo feito por hoje.';
+  if(LSget('omd_gon',false)&&hasSc(SC_MAIL)&&RS.mail){const u=RS.mail.filter(m=>m.u).length;sum+=u?' No Gmail há <b>'+pl(u,'email importante','emails importantes').replace(' ','\u00a0')+'</b> por ler.':' Nenhum email importante por ler.'}
+  setH($('rsSum'),sum);
+  setH($('rsChips'),WXD&&WXD.p0>=50?'<span class="chip">'+ICON.umb+'Leva guarda-chuva: '+WXD.p0+'% de chuva hoje</span>':'');
+  $('rsN').textContent=P.length;$('rsN').hidden=!P.length;
+  setH($('rsTodo'),I.map(rowHTML).join(''));
+  const te=LSget('omd_gon',false)&&RS.at?RS.te:'',tn=te==='api'?'As tarefas do Google ainda não aparecem: falta ativar a API Tasks no projeto Google.':te==='scope'&&hasSc(SC_MAIL)&&RS.me!=='scope'?'As tarefas do Google não aparecem. <button class="link" data-a="glog">Dar acesso às tarefas</button>':'';
+  $('rsNote').hidden=!tn;setH($('rsNote'),tn);
+  setH($('rsMail'),mailHTML());
+  setH($('rsTmr'),tmrHTML());
+  const rb=$('rsRef');rb.classList.toggle('spin',rBusy||gBusy);if(!rb.firstChild)rb.innerHTML=ICON.refresh;
+}
+$('resumo').addEventListener('click',e=>{
+  const h=e.target.closest('[data-rh]');if(h){habTap(h.dataset.rh,h,h);return}
+  const tk=e.target.closest('[data-rt]');if(tk){taskTap(tk.dataset.rt,tk);return}
+  const g=e.target.closest('[data-go]');if(g){goTo(g.dataset.go);return}
+  if(e.target.closest('[data-a="glog"]')){gLogin(false,'resumo');return}
+  if(e.target.closest('#rsMore')){rsMore=!rsMore;renderRes();return}
+  if(e.target.closest('#rsRef')){if(!LSget('omd_gon',false)){renderRes();return}RS.at=0;if(!gToken()){gLogin(true,'resumo');return}gLoad().catch(err=>{gMsg=err.message;renderOl()})}
+});
+
 /* ---------- números do topo ---------- */
 function stats(){
   // eventos de hoje que ainda não acabaram; o anel enche à medida que o dia passa
@@ -801,10 +997,11 @@ function stats(){
   countTo($('sEv'),left);ringSet($('rEv'),E.length?(E.length-left)/E.length:0);
   const H=habs().filter(x=>dueOn(x,TODAY)),dn=H.filter(x=>doneOn(x,TODAY)).length;countTo($('sHab'),dn);$('sHabT').textContent='/'+H.length;ringSet($('rHab'),H.length?dn/H.length:0);
   const q=SLOTS.filter((_,i)=>roundDone(qKey(TODAY,i))).length;countTo($('sQuiz'),q);ringSet($('rQuiz'),q/3);
+  if(rsReady)renderRes();
 }
 
 /* ---------- navegação ---------- */
-const TABS=['hoje','agenda','habitos','quiz'];
+const TABS=['hoje','resumo','agenda','habitos','quiz'];
 let tabCur='';
 function setTab(id){if(id===tabCur)return;const i=TABS.indexOf(id);if(i<0)return;tabCur=id;
   $('ind').style.transform='translateX('+i*100+'%)';
@@ -821,10 +1018,10 @@ if('IntersectionObserver' in window){
 addEventListener('scroll',()=>{if(innerHeight+scrollY>=document.documentElement.scrollHeight-6)setTab('quiz')},{passive:true});
 
 /* ---------- tudo ---------- */
-function all(){renderEv();renderHab();renderQuiz();cdView()}
+function all(){rsReady=true;renderEv();renderHab();renderQuiz();cdView();renderRes()}
 all();
-(()=>{let fresh=false;try{fresh=gRedirect()}catch(err){gMsg=err.message;renderEv();return}
-  if(fresh)setTimeout(()=>goTo('agenda'),400);
+(()=>{let fresh=false;const back=LSget('omd_gback','');LSdel('omd_gback');try{fresh=gRedirect()}catch(err){gMsg=err.message;renderEv();return}
+  if(fresh)setTimeout(()=>goTo(back||'agenda'),400);
   gLoad().catch(err=>{gMsg=err.message;renderEv()})})();
 /* a cada minuto: muda de ronda sozinho e atualiza o "daqui a" da agenda */
 setInterval(()=>{const d=new Date();if(ymd(d)!==TODAY){location.reload();return}
@@ -833,9 +1030,9 @@ setInterval(()=>{const d=new Date();if(ymd(d)!==TODAY){location.reload();return}
 
 /* ---------- tempo no Porto (Open-Meteo, sem chave) ---------- */
 const WX={0:'Céu limpo',1:'Pouco nublado',2:'Parcialmente nublado',3:'Nublado',45:'Nevoeiro',48:'Nevoeiro',51:'Chuvisco',53:'Chuvisco',55:'Chuvisco',56:'Chuvisco',57:'Chuvisco',61:'Chuva fraca',63:'Chuva',65:'Chuva forte',66:'Chuva gelada',67:'Chuva gelada',71:'Neve',73:'Neve',75:'Neve',77:'Neve',80:'Aguaceiros',81:'Aguaceiros',82:'Aguaceiros fortes',85:'Neve',86:'Neve',95:'Trovoada',96:'Trovoada',99:'Trovoada'};
-function wxIcon(c){
+function wxIcon(c,ink){
   const sun='<g class="sun"><circle cx="12" cy="12" r="4.6" fill="#ffd34d"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7" stroke="#ffd34d" stroke-width="2" stroke-linecap="round"/></g>';
-  const cloud=(y,f)=>'<path transform="translate(0 '+y+')" d="M7 19h10.5a3.5 3.5 0 0 0 .3-7 5 5 0 0 0-9.6-1.2A4.1 4.1 0 0 0 7 19z" fill="'+(f||'#fff')+'"/>';
+  const cloud=(y,f)=>'<path transform="translate(0 '+y+')" d="M7 19h10.5a3.5 3.5 0 0 0 .3-7 5 5 0 0 0-9.6-1.2A4.1 4.1 0 0 0 7 19z" fill="'+(ink?'currentColor':(f||'#fff'))+'"/>';
   let g;
   if(c===0)g=sun;
   else if(c<=2)g='<g transform="translate(-3.5 -3.5) scale(.85)">'+sun+'</g>'+cloud(2);
@@ -848,10 +1045,12 @@ function wxIcon(c){
 }
 async function weather(){
   try{
-    const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=41.15&longitude=-8.61&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=Europe%2FLisbon&forecast_days=1');
+    const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=41.15&longitude=-8.61&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,weather_code,precipitation_probability_max&timezone=Europe%2FLisbon&forecast_days=2');
     if(!r.ok)return;const j=await r.json();const c=j.current,d=j.daily;
     const el=$('wx');el.hidden=false;
     el.innerHTML=wxIcon(c.weather_code)+'<b>'+Math.round(c.temperature_2m)+'°</b><span class="wxd">'+esc(WX[c.weather_code]||'')+' ·</span><span>'+Math.round(d.temperature_2m_min[0])+'°/'+Math.round(d.temperature_2m_max[0])+'°</span>';
+    const pp=d.precipitation_probability_max||[],dc=d.weather_code||[],rn=v=>v==null?null:Math.round(v);
+    WXD={p0:rn(pp[0])||0,p1:rn(pp[1])||0,c1:dc[1],mn1:rn(d.temperature_2m_min[1]),mx1:rn(d.temperature_2m_max[1])};renderRes();
     el.title='Porto: '+(WX[c.weather_code]||'');el.setAttribute('aria-label','Porto, '+Math.round(c.temperature_2m)+' graus, '+(WX[c.weather_code]||''));anim(el,[{opacity:0,transform:'scale(.85)'},{opacity:1,transform:'none'}],{duration:450,easing:SPRING});
   }catch(e){}
 }
